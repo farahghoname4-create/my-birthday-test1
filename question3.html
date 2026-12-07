@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Describe me</title>
+    <link rel="stylesheet" href="style.css">
+                        <br><br>
+                    <img src="axolotl.png"  class="sticker-top" alt="sticker">
+                    <img src="axolotl2.png"  class="sticker-bottom"alt="sticker">
+    <style>
+
+        .box {
+            width: 100%;
+            max-width: 500px;
+            margin: 25px auto 0;
+            text-color:#b30363;
+        }
+        textarea {
+            color: #e75480;
+                }
+        #friendName {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    font-size: 16px;
+    border: 3px solid #ffc0cb;
+    border-radius: 15px;
+    outline: none;
+    color: #e75480;              /* the text your friend types */
+}
+
+#friendName::placeholder {
+    color: #ffa6c1;              /* the hint text "your name (optional)" */
+}
+
+#friendName:focus {
+    border-color: #e75480;       /* border turns darker when clicked */
+}        
+        input[type="radio"]:checked::before{
+        content: "";
+        display: block;
+        width: 10px;
+        height: 10px;
+        background-color: #b30363; 
+        border-radius: 50%;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        
+        }
+        textarea {
+            width: 100%;
+            height: 160px;
+            padding: 15px;
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+            border: 3px solid #ffc0cb;
+            border-radius: 15px;
+            background-color: white;
+            resize: vertical;
+            outline: none;
+        }
+        textarea:focus {
+            border-color: #e75480;
+        }
+        #counter {
+            margin-top: 8px;
+            color: #e75480;
+            font-size: 16px;
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .buttons .my-button {
+            visibility: visible;   /* always shown on this page */
+            border: none;
+            cursor: pointer;
+        }
+        #output {
+            display: none;
+            margin: 25px auto 0;
+            max-width: 500px;
+            padding: 20px;
+            background-color: white;
+            border: 3px solid #ffc0cb;
+            border-radius: 15px;
+            color: #e75480;
+            font-size: 20px;
+            line-height: 1.6;
+            white-space: pre-wrap;   /* keeps the friend's line breaks */
+        }
+    </style>
+</head>
+<body>
+
+
+                <style>
+                .sticker-top{
+                    position:fixed;
+                    top:10px;
+                    right:10px;
+                    width:200px;
+                } 
+                .sticker-bottom{
+                    position:fixed;
+                    bottom:10px;
+                    left:10px;
+                    width:200px;
+                } 
+
+.my-button {
+    display: inline-block;
+    margin-top: 30px;
+    background-color: pink;
+    color: #e75480;
+    text-decoration: none;      /* removes the underline from the link */
+    font-weight: bold;
+    font-size: 18px;
+    padding: 10px 30px;
+    border-radius: 10px;
+    visibility: hidden;         /* hidden until the user answers */
+}
+
+.my-button:hover {
+    background-color: rgb(226, 65, 119);
+    color: rgb(243, 231, 57);
+}
+
+
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #fff0f6;
+        }
+
+        h1, p {
+            text-align: center;
+        }
+
+        h1 {
+            color: #e75480;
+        }
+        h1, p{
+            text-align:center;
+        }
+        h3{
+            color:#e75480
+        }
+
+        #score {
+            font-size: 22px;
+            font-weight: bold;
+            color: #e75480;
+        }
+
+        .images {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 35px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .choice {
+            width: 150px;
+            cursor: pointer;
+        }
+
+        .choice img {
+            display: block;
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border: 3px solid #ffc0cb;
+            border-radius: 15px;
+        }
+
+        .result {
+            margin-top: 10px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .correct {
+            color: green;
+        }
+
+        .wrong {
+            color: red;
+        }
+    </style>
+    <h1>describe me🎀</h1>
+    <h3>write what you think about me in the box💗</h3>
+
+    <div class="box">
+        <input id="friendName" type="text" placeholder="your name (optional)"
+               style="width:100%; padding:12px; margin-bottom:12px; font-size:16px;
+                      border:3px solid #ffc0cb; border-radius:15px; outline:none;  color:#e75480;">
+
+        <textarea id="description" maxlength="300"
+                  placeholder="descrip me "></textarea>
+        <div id="counter">0 / 300</div>
+
+        <div class="buttons">
+            <button class="my-button" onclick="showDescription()">save 💌</button>
+
+        </div>
+        
+    </div>
+
+    <div id="output"></div>
+<a href="quistion3.html" class="my-button" id="next">next</a>
+    <script>
+    const FORM_URL = "YOUR_FORM_URL";   // e.g. https://formspree.io/f/abcdwxyz
+
+async function showDescription() {
+    const text = textarea.value.trim();
+    if (!text) {
+        alert("Write something first 💗");
+        return;
+    }
+
+    const saveBtn = document.querySelector(".buttons .my-button");
+    saveBtn.disabled = true;
+    saveBtn.textContent = "sending...";
+
+    try {
+        const response = await fetch(FORM_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({
+                name: nameInput.value.trim() || "anonymous",
+                message: text
+            })
+        });
+
+        if (response.ok) {
+            localStorage.setItem("description", textarea.value);
+            localStorage.setItem("friendName", nameInput.value);
+            output.textContent = buildText();
+            output.style.display = "block";
+            alert("Saved and sent! 💌");
+        } else {
+            alert("Something went wrong, try again 😢");
+        }
+    } catch (error) {
+        alert("No internet connection 😢");
+    }
+
+    saveBtn.disabled = false;
+    saveBtn.textContent = "save 💌";
+}
+        const textarea = document.getElementById("description");
+        const nameInput = document.getElementById("friendName");
+        const counter = document.getElementById("counter");
+        const output = document.getElementById("output");
+
+        // load a saved description (if this browser has one)
+        textarea.value = localStorage.getItem("description") || "";
+        nameInput.value = localStorage.getItem("friendName") || "";
+        updateCounter();
+        if (textarea.value) showDescription();
+
+        textarea.addEventListener("input", updateCounter);
+
+        function updateCounter() {
+            counter.textContent = textarea.value.length + " / 300";
+        }
+
+        function buildText() {
+            const text = textarea.value.trim();
+            const name = nameInput.value.trim();
+            return name ? text + "\n\n— " + name : text;
+        }
+
+        function showDescription() {
+            if (!textarea.value.trim()) {
+                alert("Write something first 💗");
+                return;
+            }
+            localStorage.setItem("description", textarea.value);
+            localStorage.setItem("friendName", nameInput.value);
+            output.textContent = buildText();   // textContent keeps it safe from HTML injection
+            output.style.display = "block";
+        }
+
+        function copyDescription() {
+            if (!textarea.value.trim()) return;
+            navigator.clipboard.writeText(buildText())
+                .then(() => alert("Copied! Now send it to me 💌"));
+        }
+
+        function clearAll() {
+            textarea.value = "";
+            nameInput.value = "";
+            localStorage.removeItem("description");
+            localStorage.removeItem("friendName");
+            output.style.display = "none";
+            updateCounter();
+        }
+    </script>
+
+</body>
+</html>

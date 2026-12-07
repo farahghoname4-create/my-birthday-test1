@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=      
+
+    </body>, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+                        <style>
+                        input[type="radio"]{
+                            appearance: none;
+                            width:20px;
+                            height:22px;
+                            border:2px soild hotpink;
+                            display: inline-grid;
+                            place-content:center;
+                        }
+                        input[type="radio"]::before{
+                            content: "";
+                            width:10px;
+                            height:10px;
+                            border-radius:50%;
+                            background:hotpink;
+                            transform:scale(0);
+                        }
+                        input[type="radio"]:checked::before{
+                            transform:scale(1);
+                        }
+                        </style>
+                        </head>
+                        <body>
+                        <label>
+                            <input typ="radio" name="contry">egypt
+                            </label>
+                            <label>
+                            <input typ="radio" name="contry">amireca
+                            </label>
+                            <lable>
+                            <input typ="radio" name="contry">england
+                            </lable>
+    
+</body>
+</html>

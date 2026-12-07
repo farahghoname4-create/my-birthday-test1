@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <br><br>
+                    <img src="axolotl.png"  class="sticker-top" alt="sticker">
+                    <img src="axolotl2.png"  class="sticker-bottom"alt="sticker">
+
+
+
+<style>
+.sticker-top{
+    position:fixed;
+    top:10px;
+    right:10px;
+    width:200px;
+                } 
+    .sticker-bottom{
+    position:fixed;
+    bottom:10px;
+    left:10px;
+    width:200px;
+                }
+
+.my-button {
+    display: inline-block;
+    margin-top: 30px;
+    background-color: pink;
+    color: #e75480;
+    text-decoration: none;      /* removes the underline from the link */
+    font-weight: bold;
+    font-size: 18px;
+    padding: 10px 30px;
+    border-radius: 10px;
+    visibility: hidden;         /* hidden until the user answers */
+}
+
+.my-button:hover {
+    background-color: rgb(226, 65, 119);
+    color: rgb(243, 231, 57);
+}
+
+
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #fff0f6;
+        }
+
+        h1, p {
+            text-align: center;
+        }
+
+        h1 {
+            color: #e75480;
+        }
+        h1, p{
+            text-align:center;
+        }
+        h3{
+            color:#e75480
+        }
+
+        #score {
+            font-size: 22px;
+            font-weight: bold;
+            color: #e75480;
+        }
+
+        .images {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 35px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .choice {
+            width: 150px;
+            cursor: pointer;
+        }
+
+        .choice img {
+            display: block;
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border: 3px solid #ffc0cb;
+            border-radius: 15px;
+        }
+
+        .result {
+            margin-top: 10px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .correct {
+            color: green;
+        }
+
+        .wrong {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+               <a href="qustion2.html" class="my-button">next</a> 
+</select>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 1</title>
+    <!-- copy the same <style> block from page 1 here -->
+</head>
+<body>
+
+    <h1>pick the corect answer🎀</h1>
+    <h3>what is my favotit drink</h3>
+
+    <div id="top-score">Score: <span id="score">0</span></div>
+
+    <div class="images">
+        <div class="choice" onclick="checkAnswer(1, this)">
+            <img src="twist.jpg" alt="first choice">
+            <div class="result"></div>
+        </div>
+        <div class="choice" onclick="checkAnswer(2, this)">
+            <img src="ice coffe.jpg" alt="second choice">
+            <div class="result"></div>
+        </div>
+        <div class="choice" onclick="checkAnswer(3, this)">
+            <img src="coca.jpg" alt="third choice">
+            <div class="result"></div>
+        </div>
+    </div>
+
+    <a href="question3.html" class="my-button" id="next">next</a>
+
+    <script>
+        let score = Number(sessionStorage.getItem("score")) || 1;  // load score from page 1
+        const correctAnswer = 1;                                   // the right choice for this question
+        let answered = false;
+
+        document.getElementById("score").textContent = score;
+
+        function checkAnswer(number, element) {
+            if (answered) return;
+            answered = true;
+
+            const result = element.querySelector(".result");
+
+            if (number === correctAnswer) {
+                score++;
+                result.textContent = "✔ correct";
+                result.classList.add("correct");
+            } else {
+                result.textContent = "✘ wrong";
+                result.classList.add("wrong");
+            }
+
+            document.getElementById("score").textContent = score;
+            sessionStorage.setItem("score", score);
+            document.getElementById("next").style.visibility = "visible";
+        }
+    </script>
+
+</body>
+</html>
+</body>
+</html>
+
+</body>
+</html>
